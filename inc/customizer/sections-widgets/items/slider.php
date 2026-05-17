@@ -434,7 +434,7 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
 					$custom_css .= $wid . ' { background-image: url("' . esc_url( $background ) . '"); }'; }
 
 					if( parent::cd( $background_mobile, $background_mobile_default ) ) {
-					$custom_css .= '@media only screen and (max-width:40em){' . $wid . '{background-image:url("' . esc_url( $background_mobile ) . '")}}'; }
+					$custom_css .= '@media only screen and (max-width:40em){' . $wid . '{background-image:url("' . esc_url( $background_mobile ) . '");background-position:center top}}'; }
 
 					if( parent::cd( $btn_1_bg, $btn_1_bg_default ) ) {
 					$custom_css .= $wid . ' .ac-btn-1st { background-color: ' . sanitize_hex_color( $btn_1_bg ) . '; }'; }

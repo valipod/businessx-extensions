@@ -282,7 +282,7 @@ if ( ! function_exists( 'businessx_slider_css_output' ) ) {
 
 					// Slide mobile background image (portrait)
 					if( businessx_cdefault( $background_mobile, $background_def ) ) {
-					$custom_css .= '@media only screen and (max-width:40em){' . $wid . '{background-image:url("' . esc_url( $background_mobile ) . '")}}'; }
+					$custom_css .= '@media only screen and (max-width:40em){' . $wid . '{background-image:url("' . esc_url( $background_mobile ) . '");background-position:center top}}'; }
 					
 					// Button #1 options
 					if( businessx_cdefault( $btn_1_bg, $btn_1_bg_def ) ) {
