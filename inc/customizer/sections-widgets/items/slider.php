@@ -58,6 +58,7 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
 				'btn_2_bgf'		=> apply_filters( 'businessx_extensions_slider_item___btn_2_bg_focus', '#1972a6' ),
 				'btn_2_border'	=> apply_filters( 'businessx_extensions_slider_item___btn_2_border', '#1c82bc' ),
 				'background'	=> '',
+				'background_mobile' => '',
 				'ov_bg_top'		=> apply_filters( 'businessx_extensions_slider_item___overlay_top', '#05141e' ),
 				'ov_op_top'		=> '0.9',
 				'ov_bg_bot'		=> apply_filters( 'businessx_extensions_slider_item___overlay_bot', '#05141e' ),
@@ -159,6 +160,7 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
 			$instance[ 'btn_2_text' ]	= sanitize_text_field( $new_instance[ 'btn_2_text' ] );
 			$instance[ 'btn_2_url' ] 	= esc_url_raw( $new_instance[ 'btn_2_url' ] );
 			$instance[ 'background' ] 	= esc_url_raw( $new_instance[ 'background' ] );
+			$instance[ 'background_mobile' ] = esc_url_raw( $new_instance[ 'background_mobile' ] );
 			$instance[ 'ov_bg_top' ]  	= sanitize_hex_color( $new_instance[ 'ov_bg_top' ] );
 			$instance[ 'ov_bg_bot' ]  	= sanitize_hex_color( $new_instance[ 'ov_bg_bot' ] );
 			$instance[ 'h2_color' ]  	= sanitize_hex_color( $new_instance[ 'h2_color' ] );
@@ -210,7 +212,8 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
 			$btn_2_text		= $instance[ 'btn_2_text' ];
 			$btn_2_url		= $instance[ 'btn_2_url' ];
 			$btn_2_target 	= isset( $instance[ 'btn_2_target' ] ) ? (bool) $instance[ 'btn_2_target' ] : false;
-			$background 	= $instance[ 'background' ];
+			$background 	    = $instance[ 'background' ];
+			$background_mobile  = $instance[ 'background_mobile' ];
 			$ov_bg_top		= $instance[ 'ov_bg_top' ];
 			$ov_bg_bot		= $instance[ 'ov_bg_bot' ];
 			$ov_op_top		= $instance[ 'ov_op_top' ];
@@ -240,6 +243,9 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
                     	<?php
 							/* Background upload */
 							parent::select_image( $background, 'background', '', __( 'Background image:', 'businessx-extensions' ), __( 'Suggested size: 1920x1080px; Format: JPG, optimized;', 'businessx-extensions' ) );
+
+							/* Mobile background upload */
+							parent::select_image( $background_mobile, 'background_mobile', '', __( 'Mobile background (portrait):', 'businessx-extensions' ), __( 'Shown on screens ≤640px. Suggested size: 750x1334px; Format: JPG, optimized;', 'businessx-extensions' ) );
 
 							/* Background color - top */
 							parent::color_picker(
@@ -390,6 +396,8 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
 			$wid = esc_html( '#' . $this->id );
 			$background = $instance[ 'background' ];
 			$background_default = $this->defaults[ 'background' ];
+			$background_mobile = $instance[ 'background_mobile' ];
+			$background_mobile_default = $this->defaults[ 'background_mobile' ];
 			$btn_1_bg = $instance[ 'btn_1_bg' ];
 			$btn_1_bg_default = $this->defaults[ 'btn_1_bg' ];
 			$btn_1_bgh = $instance[ 'btn_1_bgh' ];
@@ -424,6 +432,9 @@ if( ! class_exists( 'Businessx_Extensions_Slider_Item' ) ) {
 
 					if( parent::cd( $background, $background_default ) ) {
 					$custom_css .= $wid . ' { background-image: url("' . esc_url( $background ) . '"); }'; }
+
+					if( parent::cd( $background_mobile, $background_mobile_default ) ) {
+					$custom_css .= '@media only screen and (max-width:40em){' . $wid . '{background-image:url("' . esc_url( $background_mobile ) . '")}}'; }
 
 					if( parent::cd( $btn_1_bg, $btn_1_bg_default ) ) {
 					$custom_css .= $wid . ' .ac-btn-1st { background-color: ' . sanitize_hex_color( $btn_1_bg ) . '; }'; }

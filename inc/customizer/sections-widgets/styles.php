@@ -262,6 +262,7 @@ if ( ! function_exists( 'businessx_slider_css_output' ) ) {
 					$wid = '#bx-item-slider-' . $widgetID; 
 					
 					$background 		= array_key_exists( 'background', $value ) ? $value['background'] : '';
+					$background_mobile  = array_key_exists( 'background_mobile', $value ) ? $value['background_mobile'] : '';
 					$btn_1_bg			= array_key_exists( 'btn_1_bg', $value ) ? $value['btn_1_bg'] : '';
 					$btn_1_bgh			= array_key_exists( 'btn_1_bgh', $value ) ? $value['btn_1_bgh'] : '';
 					$btn_1_bgf			= array_key_exists( 'btn_1_bgf', $value ) ? $value['btn_1_bgf'] : '';
@@ -278,6 +279,10 @@ if ( ! function_exists( 'businessx_slider_css_output' ) ) {
 					// Slide background image
 					if( businessx_cdefault( $background, $background_def ) ) {
 					$custom_css .= $wid . ' { background-image: url("' . esc_url( $background ) . '"); }'; }
+
+					// Slide mobile background image (portrait)
+					if( businessx_cdefault( $background_mobile, $background_def ) ) {
+					$custom_css .= '@media only screen and (max-width:40em){' . $wid . '{background-image:url("' . esc_url( $background_mobile ) . '")}}'; }
 					
 					// Button #1 options
 					if( businessx_cdefault( $btn_1_bg, $btn_1_bg_def ) ) {
